@@ -1,0 +1,30 @@
+# General --------------------------------------------------------------------
+api_base_url: "https://trading-api.kalshi.com"   # ← Production REST base
+websocket_url: "wss://trading-api.kalshi.com/v1/ws"  # ← Public order-book WS
+poll_interval_seconds: 60        # Seconds between full SCAN cycles
+log_file: "kalshi_bot.log"       # RotatingFileHandler target
+log_level: "INFO"                # DEBUG | INFO | WARNING | ERROR | CRITICAL
+
+# Market Filters -------------------------------------------------------------
+time_to_close_min: 60            # Minutes - earliest trade window
+time_to_close_max: 1440          # Minutes - latest trade window
+ticker_whitelist: []             # Optional list; leave empty for all
+
+# Order-Book Filters ---------------------------------------------------------
+max_spread: 5                    # ¢, reject if spread exceeds
+min_depth: 1000                  # Contracts within N ¢ of top-of-book
+depth_window_cents: 3            # “N ¢” for depth aggregation
+
+# Risk & Sizing --------------------------------------------------------------
+risk_per_trade: 0.02             # Fraction of account balance
+default_size: 10                 # Fallback size when balance unknown
+stop_loss_ticks: 10              # ¢ away from entry
+take_profit_ticks: 10            # ¢ away from entry
+time_stop_minutes: 30            # Cancel if unfilled by this many minutes
+
+# Manual Gate ---------------------------------------------------------------
+manual_approval: true            # true → console prompt, false → headless
+auto_approve_side: "YES"         # Only used when manual_approval: false
+
+# Journal --------------------------------------------------------------------
+journal_file: "journal.json"     # JSON array; one element per run
